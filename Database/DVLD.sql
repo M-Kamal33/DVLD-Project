@@ -1313,6 +1313,16 @@ End
 GO
 EXEC sys.sp_addextendedproperty @name=N'MS_DiagramPaneCount', @value=2 , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'VIEW',@level1name=N'TestAppointments_View'
 GO
+CREATE VIEW dbo.detainedLicenses_View
+AS
+SELECT d.DetainID, d.LicenseID, d.DetainDate, d.IsReleased, d.FineFees, d.ReleaseDate, p.NationalNo,
+       p.FirstName + ' ' + p.SecondName + ' ' + ISNULL(p.ThirdName, '') + ' ' + p.LastName AS FullName,
+       d.ReleaseApplicationID
+FROM dbo.DetainedLicenses d
+     INNER JOIN dbo.Licenses l ON d.LicenseID = l.LicenseID
+     INNER JOIN dbo.Drivers dr ON l.DriverID = dr.DriverID
+     INNER JOIN dbo.People p ON dr.PersonID = p.PersonID
+GO
 USE [master]
 GO
 ALTER DATABASE [DVLD] SET  READ_WRITE 
