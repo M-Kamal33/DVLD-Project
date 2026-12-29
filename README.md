@@ -43,6 +43,18 @@ The application follows a Three-Tier Architecture to ensure separation of concer
 3. Set your connection string in `DVLD_DataAccess/clsDataAccessSettings.cs`.
 4. Open `DVLD/DVLD.sln` in Visual Studio, then build and run.
 
+## Web API
+
+`DVLD.Api` is an ASP.NET Core (.NET 10) Web API built on the same business and data access code as the desktop app.
+
+1. Create the database with `Database/DVLD.sql`. If you already have a `DVLD` database, run `Database/upgrade_missing_objects.sql` instead.
+2. From the repository root, store your connection string outside the code:
+   `dotnet user-secrets set "ConnectionStrings:DVLD" "Server=.;Database=DVLD;Integrated Security=True;" --project DVLD.Api`
+3. Run `dotnet run --project DVLD.Api` and open `http://localhost:5080/swagger`.
+4. Sign in with `POST /api/auth/login` before calling other endpoints.
+
+The API covers people, users, license applications, tests, and license issue, renewal, replacement, detention, release and international licenses. It is meant for local use; passwords are still stored as plain text, so do not expose it to the internet.
+
 ## Project Goals
 
 - Apply Object-Oriented Programming (OOP) principles.
