@@ -1,0 +1,11 @@
+{
+  "profiles": {
+    "DVLD.Api": {
+      "commandName": "Project",
+      "applicationUrl": "http://localhost:5080",
+      "launchBrowser": true,
+      "launchUrl": "swagger",
+      "environmentVariables": { "ASPNETCORE_ENVIRONMENT": "Development" }
+    }
+  }
+}
