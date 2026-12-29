@@ -38,8 +38,8 @@ The application follows a Three-Tier Architecture to ensure separation of concer
 
 ## Getting Started
 
-1. Open `Database/DVLD.sql` in SQL Server Management Studio and execute it (exported from SQL Server 2022). It creates the tables and views without any data.
-2. Add the reference data (countries, license classes, application types, test types) and a first user.
+1. Open `Database/DVLD.sql` in SQL Server Management Studio and execute it (exported from SQL Server 2022). It creates the database with sample data.
+2. Test login: username `Msaqer77`, password `12345`.
 3. Set your connection string in `DVLD_DataAccess/clsDataAccessSettings.cs`.
 4. Open `DVLD/DVLD.sln` in Visual Studio, then build and run.
 
